@@ -1,0 +1,61 @@
+name: Analyser et publier
+on:
+  workflow_run:
+    workflows: [Compiler]
+    types: [completed]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  defender:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: windows-latest
+    outputs:
+      resultat: ${{ steps.scan.outputs.resultat }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: bloom-perso
+          path: sortie
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - id: scan
+        shell: pwsh
+        run: |
+          $r = 'non disponible sur le serveur'
+          $mp = Get-ChildItem 'C:\ProgramData\Microsoft\Windows Defender\Platform\*\MpCmdRun.exe','C:\Program Files\Windows Defender\MpCmdRun.exe' -ErrorAction SilentlyContinue | Select-Object -Last 1
+          if ($mp) {
+            & $mp.FullName -SignatureUpdate
+            & $mp.FullName -Scan -ScanType 3 -File (Resolve-Path sortie).Path -DisableRemediation
+            $c = $LASTEXITCODE
+            if ($c -eq 0) { $r = 'rien trouvé' }
+            elseif ($c -eq 2) { Write-Error 'Menace signalée par Defender'; exit 1 }
+          }
+          "resultat=$r" >> $env:GITHUB_OUTPUT
+          exit 0
+  publier:
+    needs: defender
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: bloom-perso
+          path: sortie
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - name: ClamAV
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq clamav
+          sudo systemctl stop clamav-freshclam || true
+          sudo freshclam
+          clamscan -r --infected sortie
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DEFENDER: ${{ needs.defender.outputs.resultat }}
+        run: |
+          cp sortie/*setup.exe bloom-perso-setup.exe
+          H=$(sha256sum bloom-perso-setup.exe | cut -d' ' -f1)
+          printf 'Version modifiée et non officielle de [Bloom 3.11.0](https://github.com/little-systems/bloom) (GPL-3.0). Non signée, pas encore testée sur un vrai PC.\n\nClamAV : rien trouvé\nWindows Defender : %s\nSHA-256 : `%s`\n' "$DEFENDER" "$H" > notes.md
+          gh release create perso-1 bloom-perso-setup.exe --target "${{ github.event.workflow_run.head_sha }}" --title "Bloom, version perso" --notes-file notes.md
