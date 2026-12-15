@@ -53,6 +53,9 @@ struct PersistedUpdateState {
     attempted_at: i64,
 }
 
+/// This is a modified copy of Bloom; it never replaces itself.
+const PERSONAL_BUILD: bool = true;
+
 fn now_secs() -> i64 {
     SystemTime::now()
         .duration_since(UNIX_EPOCH)
@@ -137,6 +140,10 @@ fn install_attempted_recently(state: &PersistedUpdateState, version: &str, now: 
 /// is set. Development builds skip the automatic network check because their
 /// version never tracks releases; manual checks still work.
 pub async fn check(app: &AppHandle, force: bool) -> Result<UpdateCheckResult, String> {
+    // Personal build: an official release would overwrite these changes.
+    if PERSONAL_BUILD {
+        return Ok(UpdateCheckResult::default());
+    }
     if !force {
         if let Some(cached) = cached_result(app) {
             return Ok(cached);
@@ -201,6 +208,9 @@ pub async fn check(app: &AppHandle, force: bool) -> Result<UpdateCheckResult, St
 /// launches the NSIS installer and terminates this process, which then
 /// relaunches the app; on other platforms this returns after restarting.
 pub async fn install(app: &AppHandle) -> Result<(), String> {
+    if PERSONAL_BUILD {
+        return Err("Updates are disabled in this personal build".into());
+    }
     if UPDATE_BUSY.swap(true, Ordering::SeqCst) {
         return Err("an update is already in progress".to_string());
     }

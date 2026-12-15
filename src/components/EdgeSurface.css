@@ -188,3 +188,36 @@
 .edge-surface--right .edge-surface-flare--end {
 	transform: scale(-1, -1);
 }
+
+/* Depth: the glass lightens away from the screen edge it hangs from, so the
+   flares keep the flat colour and no seam shows where they meet the pill. */
+.edge-surface--top::before {
+	background: linear-gradient(
+		to bottom,
+		var(--surface-solid) 30%,
+		color-mix(in oklab, var(--surface-solid), var(--bloom-accent, white) 13%)
+	);
+}
+
+.edge-surface--bottom::before {
+	background: linear-gradient(
+		to top,
+		var(--surface-solid) 30%,
+		color-mix(in oklab, var(--surface-solid), var(--bloom-accent, white) 13%)
+	);
+}
+
+/* A soft light under the pointer. --light-x/--light come from useDockWave. */
+.edge-surface--bottom::after {
+	content: "";
+	position: absolute;
+	inset: 0 13px;
+	border-radius: inherit;
+	background: radial-gradient(
+		120px 46px at var(--light-x, 50%) 0,
+		color-mix(in srgb, var(--bloom-accent, white) 46%, transparent),
+		transparent
+	);
+	opacity: var(--light, 0);
+	transition: opacity 0.35s ease;
+}

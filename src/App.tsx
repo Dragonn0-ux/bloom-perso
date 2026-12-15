@@ -3399,14 +3399,14 @@ function App() {
 					onHoverEnd={releaseNotchHover}
 					style={{ originY: 0 }}
 					transition={{
-						width: { type: "spring", stiffness: 400, damping: 31 },
-						height: { type: "spring", stiffness: 450, damping: 29 },
-						y: { type: "spring", stiffness: 550, damping: 45, mass: 0.8, restDelta: 0.001 },
+						width: { type: "spring", stiffness: 260, damping: 29, mass: 0.9 },
+						height: { type: "spring", stiffness: 260, damping: 29, mass: 0.9 },
+						y: { type: "spring", stiffness: 320, damping: 32, mass: 0.9, restDelta: 0.001 },
 						opacity: { duration: 0.2 },
-						borderTopLeftRadius: { type: "spring", stiffness: 1000, damping: 40 },
-						borderTopRightRadius: { type: "spring", stiffness: 1000, damping: 40 },
-						borderBottomLeftRadius: { type: "spring", stiffness: 1000, damping: 40 },
-						borderBottomRightRadius: { type: "spring", stiffness: 1000, damping: 40 },
+						borderTopLeftRadius: { type: "spring", stiffness: 260, damping: 29, mass: 0.9 },
+						borderTopRightRadius: { type: "spring", stiffness: 260, damping: 29, mass: 0.9 },
+						borderBottomLeftRadius: { type: "spring", stiffness: 260, damping: 29, mass: 0.9 },
+						borderBottomRightRadius: { type: "spring", stiffness: 260, damping: 29, mass: 0.9 },
 						default: { type: "spring", stiffness: 500, damping: 30, mass: 1 }
 					}}
 				>
@@ -3582,7 +3582,7 @@ function App() {
 																	e.stopPropagation();
 																	animatePrev();
 																}}
-																whileHover={{ scale: 1.2 }}
+																whileHover={{ scale: 1.12 }}
 																whileTap={{ scale: 0.9 }}
 																transition={{ type: "spring", stiffness: 400, damping: 25 }}
 															>
@@ -3627,7 +3627,7 @@ function App() {
 																	e.stopPropagation();
 																	togglePlayPause();
 																}}
-																whileHover={{ scale: 1.2 }}
+																whileHover={{ scale: 1.12 }}
 																whileTap={{ scale: 0.95 }}
 																transition={{ type: "spring", stiffness: 400, damping: 25 }}
 															>
@@ -3655,7 +3655,7 @@ function App() {
 																	e.stopPropagation();
 																	animateNext();
 																}}
-																whileHover={{ scale: 1.2 }}
+																whileHover={{ scale: 1.12 }}
 																whileTap={{ scale: 0.9 }}
 																transition={{ type: "spring", stiffness: 400, damping: 25 }}
 															>
@@ -4008,7 +4008,7 @@ function App() {
 											initial={{ opacity: 0 }}
 											animate={{ opacity: 1 }}
 											exit={{ opacity: 0, filter: "blur(4px)", transition: { duration: 0.1 } }}
-											transition={{ type: "spring", stiffness: 400, damping: 30 }}
+											transition={{ type: "spring", stiffness: 260, damping: 30, mass: 0.9 }}
 										>
 											<WifiPanel
 												enabled={wifiEnabled}
@@ -4028,7 +4028,7 @@ function App() {
 											initial={{ opacity: 0 }}
 											animate={{ opacity: 1 }}
 											exit={{ opacity: 0, filter: "blur(4px)", transition: { duration: 0.1 } }}
-											transition={{ type: "spring", stiffness: 400, damping: 30 }}
+											transition={{ type: "spring", stiffness: 260, damping: 30, mass: 0.9 }}
 										>
 											<BluetoothPanel
 												enabled={bluetoothEnabled}
@@ -4048,7 +4048,7 @@ function App() {
 											initial={{ opacity: 0 }}
 											animate={{ opacity: 1 }}
 											exit={{ opacity: 0, filter: "blur(4px)", transition: { duration: 0.1 } }}
-											transition={{ type: "spring", stiffness: 400, damping: 30 }}
+											transition={{ type: "spring", stiffness: 260, damping: 30, mass: 0.9 }}
 										>
 											<ConnectedDevicesPanel
 												data={connectedDevices}
@@ -4069,7 +4069,7 @@ function App() {
 											initial={{ opacity: 0 }}
 											animate={{ opacity: 1 }}
 											exit={{ opacity: 0, filter: "blur(4px)", transition: { duration: 0.1 } }}
-											transition={{ type: "spring", stiffness: 400, damping: 30 }}
+											transition={{ type: "spring", stiffness: 260, damping: 30, mass: 0.9 }}
 										>
 											<SystemPanel />
 										</motion.div>
@@ -4085,7 +4085,7 @@ function App() {
 											initial={{ opacity: 0 }}
 											animate={{ opacity: 1 }}
 											exit={{ opacity: 0, filter: "blur(4px)", transition: { duration: 0.1 } }}
-											transition={{ type: "spring", stiffness: 400, damping: 30 }}
+											transition={{ type: "spring", stiffness: 260, damping: 30, mass: 0.9 }}
 										>
 											{/* Pills Grid */}
 											<div className="cc-pills-grid">
@@ -4467,7 +4467,7 @@ function App() {
 												filter: "blur(4px)",
 												transition: { duration: 0.1 }
 											}}
-											transition={{ type: "spring", stiffness: 400, damping: 30 }}
+											transition={{ type: "spring", stiffness: 260, damping: 30, mass: 0.9 }}
 										>
 											<div className="announcement-header">
 												<div className="announcement-heading">
@@ -4508,7 +4508,7 @@ function App() {
 											initial={{ opacity: 0 }}
 											animate={{ opacity: 1 }}
 											exit={{ opacity: 0, filter: "blur(4px)", transition: { duration: 0.1 } }}
-											transition={{ type: "spring", stiffness: 400, damping: 30 }}
+											transition={{ type: "spring", stiffness: 260, damping: 30, mass: 0.9 }}
 										>
 											<div className="calendar-column">
 												<Calendar
@@ -4638,7 +4638,7 @@ function App() {
 											initial={{ opacity: 0 }}
 											animate={{ opacity: 1 }}
 											exit={{ opacity: 0, filter: "blur(4px)", transition: { duration: 0.1 } }}
-											transition={{ type: "spring", stiffness: 400, damping: 30 }}
+											transition={{ type: "spring", stiffness: 260, damping: 30, mass: 0.9 }}
 										>
 											{shelfNotice && <div className="shelf-notice">{shelfNotice}</div>}
 											{shelfItems.length === 0 ? (

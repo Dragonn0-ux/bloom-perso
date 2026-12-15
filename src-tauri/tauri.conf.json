@@ -97,15 +97,17 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' ipc: http://ipc.localhost https://api.open-meteo.com https://geocoding-api.open-meteo.com https://ipapi.co http://ip-api.com https://bloom.sehaz.space"
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost https://api.open-meteo.com https://geocoding-api.open-meteo.com https://ipapi.co http://ip-api.com https://bloom.sehaz.space"
     }
   },
   "bundle": {
     "active": true,
-    "createUpdaterArtifacts": true,
-    "targets": "all",
-    "publisher": "Sehajveer Singh",
-    "copyright": "Copyright © 2026 Sehajveer Singh",
+    "createUpdaterArtifacts": false,
+    "targets": [
+      "nsis"
+    ],
+    "publisher": "Version perso de Bloom (non officielle)",
+    "copyright": "Bloom, Copyright © 2026 Sehajveer Singh, GPL-3.0. Version modifiée.",
     "category": "Utility",
     "shortDescription": "A notch and dock for Windows",
     "longDescription": "Bloom replaces the Windows taskbar with a dock and adds a notch for media, quick controls and status.",

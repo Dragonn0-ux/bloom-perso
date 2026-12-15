@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
-
 html,
 body {
 	margin: 0;
@@ -60,13 +58,11 @@ img {
 	/* No overflow:hidden — pseudo-elements for concave corners extend outside the box */
 
 	font-family:
-		"Inter",
-		-apple-system,
-		BlinkMacSystemFont,
+		"Segoe UI Variable Display",
 		"Segoe UI",
 		sans-serif;
 
-	transition: --notch-bg 0.3s ease;
+	transition: --notch-bg 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .bloom.expanded {

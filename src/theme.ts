@@ -233,13 +233,13 @@ export async function applyTheme(
 		}
 	} else {
 		// default/dark
-		root.style.setProperty("--bloom-bg", `rgba(0, 0, 0, ${op})`);
-		root.style.setProperty("--bloom-bg-expanded", `rgba(0, 0, 0, ${opExpanded})`);
+		root.style.setProperty("--bloom-bg", `rgba(17, 22, 42, ${op})`);
+		root.style.setProperty("--bloom-bg-expanded", `rgba(13, 17, 34, ${opExpanded})`);
 		root.style.setProperty("--bloom-text", "#ffffff");
-		root.style.setProperty("--bloom-text-muted", "rgba(255, 255, 255, 0.6)");
-		root.style.setProperty("--bloom-border", "rgba(255, 255, 255, 0.1)");
-		root.style.setProperty("--bloom-group-bg", "rgba(255, 255, 255, 0.04)");
-		root.style.setProperty("--bloom-accent", "#007aff");
+		root.style.setProperty("--bloom-text-muted", "rgba(214, 224, 255, 0.66)");
+		root.style.setProperty("--bloom-border", "rgba(176, 198, 255, 0.16)");
+		root.style.setProperty("--bloom-group-bg", "rgba(176, 198, 255, 0.06)");
+		root.style.setProperty("--bloom-accent", "#8fb8ff");
 		root.style.setProperty("--bloom-scrollbar-thumb", "rgba(255, 255, 255, 0.1)");
 		root.classList.add("dark-mode");
 		root.classList.remove("light-mode");

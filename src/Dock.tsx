@@ -1,3 +1,4 @@
+import { useDockWave } from "./hooks/useDockWave";
 import { t, tCount, useTranslation, resolveLanguage, setLocale } from "./i18n";
 import { useState, useEffect, useLayoutEffect, useMemo, useRef, useCallback, memo } from "react";
 import { motion, AnimatePresence, Reorder } from "framer-motion";
@@ -267,6 +268,7 @@ const Dock = memo(function Dock() {
 	const iconPickerTargetRef = useRef<string | null>(null);
 	const toastTimerRef = useRef<any>(null);
 	const dockRef = useRef<HTMLDivElement>(null);
+	useDockWave(dockRef, isExpanded && !isDragging);
 	const trayButtonRef = useRef<HTMLButtonElement>(null);
 	const [trayPopupLayout, setTrayPopupLayout] = useState({ left: 0, width: 0 });
 	const [popupBottom, setPopupBottom] = useState(56);
@@ -1560,9 +1562,10 @@ const Dock = memo(function Dock() {
 
 	const iconVariants = {
 		idle: { y: 0, scale: 1 },
-		hover: { y: -5, scale: 1.1 },
+		// The wave (useDockWave) lifts hovered icons.
+		hover: { y: 0, scale: 1 },
 		drag: { y: -10, scale: 1.1, opacity: 0.8 },
-		tap: { scale: 0.95 }
+		tap: { scale: 0.9 }
 	};
 
 	const renderExtra = (extra: DockExtra) => (
@@ -1653,14 +1656,14 @@ const Dock = memo(function Dock() {
 						scale: scale
 					}}
 					transition={{
-						y: { type: "spring", stiffness: 400, damping: 35, mass: 0.8 },
-						width: { type: "spring", stiffness: 250, damping: 22, mass: 0.8 },
-						height: { type: "spring", stiffness: 250, damping: 22, mass: 0.8 },
-						layout: isDragging ? { duration: 0 } : { type: "spring", stiffness: 300, damping: 25 },
-						borderTopLeftRadius: { type: "spring", stiffness: 500, damping: 30 },
-						borderTopRightRadius: { type: "spring", stiffness: 500, damping: 30 },
-						borderBottomLeftRadius: { type: "spring", stiffness: 500, damping: 30 },
-						borderBottomRightRadius: { type: "spring", stiffness: 500, damping: 30 },
+						y: { type: "spring", stiffness: 280, damping: 30, mass: 0.9 },
+						width: { type: "spring", stiffness: 260, damping: 29, mass: 0.9 },
+						height: { type: "spring", stiffness: 260, damping: 29, mass: 0.9 },
+						layout: isDragging ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 29, mass: 0.9 },
+						borderTopLeftRadius: { type: "spring", stiffness: 260, damping: 29, mass: 0.9 },
+						borderTopRightRadius: { type: "spring", stiffness: 260, damping: 29, mass: 0.9 },
+						borderBottomLeftRadius: { type: "spring", stiffness: 260, damping: 29, mass: 0.9 },
+						borderBottomRightRadius: { type: "spring", stiffness: 260, damping: 29, mass: 0.9 },
 						opacity: { type: "tween", duration: 0.2 },
 						scale: { duration: 0 }
 					}}
